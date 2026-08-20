@@ -66,9 +66,19 @@ let invoiceCounter = 1047
 export function OrderProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([])
   const [selectedTable, setSelectedTable] = useState<RestaurantTable | null>(null)
-  const [orderType, setOrderType] = useState<OrderType>('dine-in')
+  const [orderType, setOrderTypeState] = useState<OrderType>('dine-in')
   const [discountPercent, setDiscountPercent] = useState(0)
   const [lastInvoice, setLastInvoice] = useState<Invoice | null>(null)
+
+  const setOrderType = useCallback((type: OrderType) => {
+    setOrderTypeState(type)
+    if (type === 'takeaway') setSelectedTable(null)
+  }, [])
+
+  const selectTable = useCallback((table: RestaurantTable | null) => {
+    setSelectedTable(table)
+    if (table) setOrderTypeState('dine-in')
+  }, [])
 
   const addItem = useCallback<OrderContextValue['addItem']>((item, options) => {
     const addOns = options?.addOns ?? []
@@ -148,7 +158,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       total,
       itemCount,
       lastInvoice,
-      selectTable: setSelectedTable,
+      selectTable,
       setOrderType,
       setDiscountPercent,
       addItem,
@@ -168,6 +178,8 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       total,
       itemCount,
       lastInvoice,
+      selectTable,
+      setOrderType,
       addItem,
       changeQuantity,
       updateLine,

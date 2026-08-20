@@ -41,8 +41,8 @@ export function POSPage() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4 p-4 lg:flex-row lg:p-6">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+    <div className="flex flex-col gap-4 p-4 lg:h-full lg:min-h-0 lg:flex-row lg:p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 lg:min-h-0">
         {/* Tables */}
         <section className="card p-4">
           <div className="mb-3 flex items-center justify-between gap-2">
@@ -53,7 +53,7 @@ export function POSPage() {
         </section>
 
         {/* Search + categories + menu */}
-        <section className="card flex min-h-0 flex-1 flex-col">
+        <section className="card flex flex-col lg:min-h-0 lg:flex-1">
           <div className="border-b border-ink-100 p-4">
             <div className="relative">
               <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-400" />
@@ -96,7 +96,7 @@ export function POSPage() {
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          <div className="p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
             <MenuGrid items={visibleItems} onAdd={(item) => addItem(item)} onCustomize={setCustomizingItem} />
           </div>
         </section>
