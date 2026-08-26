@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Overview — Smart Restaurant Operating Platform</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/overview.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__brand-logo" id="brand-logo"></div>
+        <div><div id="brand-line1"></div><div id="brand-line2"></div></div>
+      </div>
+      <nav class="sidebar__nav" id="sidebar-nav"></nav>
+      <hr class="sidebar__divider" />
+      <div class="sidebar__user" id="sidebar-user"></div>
+      <button class="sidebar__signout" id="signout-btn"></button>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div class="toolbar" style="flex-direction: column; align-items: flex-start;">
+          <div class="toolbar">
+            <div class="chip" id="user-chip"></div>
+            <button class="chip chip--icon-btn" id="notif-btn" aria-label="Notifications"></button>
+            <button class="chip chip--icon-btn" id="help-btn" aria-label="Help"></button>
+          </div>
+          <div class="toolbar">
+            <select class="chip" id="location-filter" aria-label="Location filter"></select>
+            <div class="chip" id="date-range"></div>
+          </div>
+        </div>
+        <div style="text-align: end;">
+          <h1 class="page-header__title"><span id="page-title"></span><span class="page-header__step" id="page-step"></span></h1>
+          <p class="page-header__subtitle" id="page-subtitle"></p>
+          <div class="page-header__meta" style="justify-content: flex-end; margin-top: 12px;">
+            <span id="last-updated"></span>
+            <button class="btn" id="refresh-btn"></button>
+          </div>
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <section class="mid-grid">
+        <div class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title"><span class="queue-count" id="queue-count">0</span><span id="queue-title"></span></div>
+              <div class="card__subtitle" id="queue-subtitle"></div>
+            </div>
+          </div>
+          <div id="queue-body"></div>
+          <div class="card__footer"><a href="#" class="btn--ghost btn" id="queue-view-all"></a></div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><div class="card__title" id="units-title"></div></div>
+          <div class="unit-grid" id="unit-grid"></div>
+          <div class="unit-footer"><a href="#" class="btn btn--ghost" id="units-view-all"></a></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title" id="crit-title" style="display:flex;align-items:center;gap:8px;color:var(--color-danger);"></div>
+            <a href="#" id="crit-view-all"></a>
+          </div>
+          <div id="crit-body"></div>
+          <div class="card__footer"><a href="#" class="btn btn--ghost" id="crit-view-all-footer"></a></div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div><div class="card__title" id="perf-title"></div><div class="card__subtitle" id="perf-subtitle"></div></div>
+            <span id="perf-info"></span>
+          </div>
+          <div id="perf-body"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title" id="revcat-title"></div>
+            <span id="revcat-info"></span>
+          </div>
+          <div id="revcat-body"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title" id="decisions-title"></div>
+            <a href="#" id="decisions-view-all"></a>
+          </div>
+          <div id="decisions-body"></div>
+          <div class="card__footer"><a href="#" class="btn btn--ghost" id="decisions-view-all-footer"></a></div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title" id="syslog-title"></div>
+            <span id="syslog-info"></span>
+          </div>
+          <div id="syslog-body"></div>
+          <div class="syslog-footer"><button class="btn" id="syslog-open"></button></div>
+        </div>
+      </section>
+
+      <section class="card quick-actions" id="quick-actions"></section>
+    </main>
+  </div>
+
+  <script src="assets/js/config/labels.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages/overview.js"></script>
+</body>
+</html>
