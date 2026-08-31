@@ -39,3 +39,44 @@ DB connection settings can be overridden with the environment variables
 | Screen | Page | API |
 | --- | --- | --- |
 | OW01 — Owner Overview | `public/index.html` | `GET api/owner/overview.php?location_id=all|<id>` |
+
+## Financial / Reporting Foundation
+
+All financial math lives in ONE authoritative layer:
+`src/Services/Finance/FinancialCalculator.php`. Controllers, repositories and
+frontend code must never re-implement financial formulas. Report services share
+`src/Services/Reports/FinancialAggregator.php`, which folds raw rows through
+the calculator.
+
+Calculation model per order (documented in the calculator):
+`subtotal → discount → service charge → tax (on discounted subtotal + service
+charge) → total`. Tax is a pass-through liability; tips are collected with
+payments but are never revenue. `net_revenue = total − refunds`;
+`net_profit = net_sales − refunds − COGS − expenses`.
+
+Tables: `menu_categories`, `menu_items`, `discounts`, `tax_rates`,
+`service_charge_rules`, `orders` (snapshots applied discount/tax/service-charge
+values), `order_items` (snapshot name/price/cost), `payments` (with
+`tip_amount`), `refunds`, `expenses`.
+
+### Owner reporting APIs
+
+All accept `from`/`to` (`YYYY-MM-DD`, inclusive, default last 7 days) and
+`location_id` (`all` or an id):
+
+| Report | Endpoint |
+| --- | --- |
+| Revenue | `GET api/owner/reports/revenue.php` |
+| Profit | `GET api/owner/reports/profit.php` |
+| Sales | `GET api/owner/reports/sales.php` |
+| Food | `GET api/owner/reports/food.php` |
+
+### Tests
+
+```bash
+cd platform && bash tests/run_tests.sh
+```
+
+Builds a disposable `smart_restaurant_test` database (schema + `tests/fixtures.sql`),
+runs the calculator unit tests and the report-service integration tests.
+Fixtures are test-only — never load them into a real environment.
